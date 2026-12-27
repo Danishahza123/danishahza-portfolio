@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danish Ahza Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: confident, technical, friendly student-professional
+   IDEA: a security operations console that introduces its operator
+   PICTURE: photo in a scanning frame with a live network-node backdrop
+   COLOUR/TYPE: deep navy ground, cyan accent, blue support; Outfit + Inter, mono for small readouts
+   LAYOUT: sticky nav, hero, filterable skills, project cards with detail view, timeline, certs, contact */
+:root{color-scheme:dark;--bg:#070c18;--bg2:#0c1426;--card:#0f1a30;--line:#1c2b48;--ink:#e6edf7;--mut:#93a3bd;--cy:#22d3ee;--bl:#3b82f6;--cy2:rgba(34,211,238,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px)}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sub{color:var(--mut);max-width:62ch;margin:10px 0 32px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;color:var(--ink)}
+.btn.pri{background:var(--cy);color:#04121a;border-color:var(--cy)}
+.btn:hover{border-color:var(--cy)}.btn.pri:hover{background:#5ee3f5}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:rgba(7,12,24,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(28,43,72,.7)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:Outfit;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--cy);color:#04121a;font:700 15px Outfit;font-style:normal}
+.links{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--bg2)}
+.links a{flex:none;text-decoration:none;color:var(--mut);font-size:14px;padding:8px 14px;border-radius:99px}
+.links a:hover,.links a.on{color:#04121a;background:var(--cy)}
+@media(max-width:900px){.links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>D</i>Danish Ahza</a>
+  <div class="links" id="navl">
+    <a href="#top" class="on">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn pri" href="cv.pdf" target="_blank" rel="noopener" style="min-height:40px;padding:0 16px;font-size:14px">Download CV</a>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(820px,calc(100vh - 65px));display:flex;align-items:center;background:radial-gradient(800px 520px at 78% 30%,rgba(34,211,238,.13),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(59,130,246,.12),transparent 60%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(147,163,189,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(147,163,189,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
+.htext{position:relative;z-index:2;max-width:600px;width:56%}
+.hello{color:var(--cy);font-weight:600;font-size:15px;margin:0}
+.hero h1{font-size:clamp(40px,5.6vw,68px);margin:12px 0 10px;line-height:1.02}
+.hero h1 span{background:linear-gradient(90deg,var(--cy),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(17px,2vw,21px);font-weight:600;margin:0 0 16px}
+.role em{font-style:normal;color:var(--mut);font-weight:400}
+.hero p.lead{color:var(--mut);max-width:54ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta svg{width:18px;height:18px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;padding-top:24px;border-top:1px solid var(--line);max-width:540px}
+.stats b{display:block;font-family:Outfit;font-size:28px;line-height:1.1}
+.stats span{font-size:13px;color:var(--mut)}
+.lan{position:absolute;top:0;bottom:0;right:max(3vw,8px);width:min(44%,560px);z-index:3}
+.lan canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(12,20,38,.7);pointer-events:none}
+.card{position:absolute;left:0;top:0;width:250px;height:360px;transform-origin:50% 0;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.card.drag{cursor:grabbing}
+.cin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.card.flip .cin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(165deg,#13223f,#0a1324 70%);border:1px solid #27406b;box-shadow:0 30px 60px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);pointer-events:none}
+.slot{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:46px;height:9px;border-radius:9px;background:#050a14;box-shadow:inset 0 1px 2px #000}
+.ctop{display:flex;justify-content:space-between;align-items:center;padding:30px 18px 0;font-size:11px;color:var(--mut)}
+.ctop b{color:var(--cy);font:700 12px Outfit;letter-spacing:.02em}
+.pic{margin:14px auto 0;width:128px;height:146px;border-radius:14px;overflow:hidden;border:2px solid var(--cy);background:#fff}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cname{text-align:center;font:700 20px/1.15 Outfit;margin:14px 12px 2px}
+.crole{text-align:center;font-size:12px;color:var(--cy);margin:0}
+.cfoot{position:absolute;left:0;right:0;bottom:0;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-end;background:rgba(34,211,238,.08);border-top:1px solid #1f3558;font-size:10px;color:var(--mut)}
+.cfoot b{display:block;color:var(--ink);font-size:12px;font-weight:600}
+.bars{display:flex;gap:2px;height:26px;align-items:stretch}
+.bars i{background:var(--ink);opacity:.85}
+.cback{transform:rotateY(180deg);padding:30px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.cback h4{margin:8px 0 0;font:700 17px Outfit}
+.cback div{font-size:12px;color:var(--mut);border-bottom:1px solid #1f3558;padding-bottom:9px}
+.cback div b{display:block;color:var(--ink);font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.cback p{margin:auto 0 0;font-size:11px;color:var(--mut);text-align:center}
+@media(max-width:900px){.hero{flex-direction:column;align-items:stretch;padding-top:0}.lan{position:relative;inset:auto;width:auto;height:540px;margin:0 calc(-1 * max(5vw,16px)) 8px;right:auto}.htext{width:auto}.hint{bottom:6px}}
+</style>
+<header class="hero band" id="top">
+  <div class="lan" id="lan">
+    <canvas id="strap" aria-hidden="true"></canvas>
+    <div class="card" id="card" role="button" tabindex="0" aria-label="ID card. Drag to swing, tap or press Enter to flip.">
+      <div class="cin">
+        <div class="face">
+          <i class="slot"></i>
+          <div class="ctop"><b>DANISH.AHZA</b><span>ID 2027-CS</span></div>
+          <div class="pic"><img src="danish.jpg" alt="Muhammad Danish Ahza" draggable="false"></div>
+          <div class="cname">Muhammad Danish Ahza</div>
+          <p class="crole">Cybersecurity · Penetration Tester</p>
+          <div class="cfoot"><span><b>UiTM</b>Computer Science</span><span class="bars" id="bars"></span></div>
+        </div>
+        <div class="face cback">
+          <i class="slot"></i>
+          <h4>Contact</h4>
+          <div>Email<b>danishahza404@gmail.com</b></div>
+          <div>GitHub<b>github.com/Danishahza123</b></div>
+          <div>LinkedIn<b>muhammad-danish-ahza-aziman</b></div>
+          <div>Certified<b>CPT · CyberSecurity Malaysia</b></div>
+          <p>Tap to flip back</p>
+        </div>
+      </div>
+    </div>
+    <span class="hint">Drag the card · tap to flip</span>
+  </div>
+  <div class="wrap" style="width:100%">
+    <div class="htext">
+      <p class="hello">Welcome to my portfolio</p>
+      <h1>Hi, I'm <span>Danish Ahza</span></h1>
+      <p class="role">Cybersecurity &amp; Penetration Testing <em>· CS Student at UiTM</em></p>
+      <p class="lead">Netcentric Computing undergraduate and Certified Penetration Tester. I test systems to make them safer, monitor networks for threats, and build web and AI tools along the way.</p>
+      <div class="cta">
+        <a class="btn pri" href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+        <a class="btn" href="https://github.com/Danishahza123" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/muhammad-danish-ahza-aziman-845653310/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 3V21H9z"/></svg>LinkedIn</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+      <div class="stats">
+        <div><b>3.58</b><span>CGPA · Dean's List</span></div>
+        <div><b>CPT</b><span>Certified Pen Tester</span></div>
+        <div><b>5th</b><span>Cyberheroes CTF 2026</span></div>
+        <div><b>4+</b><span>Projects built</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.agrid p{color:var(--mut);margin:0 0 14px}
+.facts{display:grid;gap:10px;align-content:start}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.facts span{color:var(--mut)}.facts b{text-align:right;font-weight:500}
+@media(max-width:760px){.agrid{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap agrid">
+  <div>
+    <h2>About me</h2>
+    <p style="margin-top:18px">I'm a Bachelor of Computer Science (Hons.) in Netcentric Computing student at Universiti Teknologi MARA, with consistent Dean's List results and a CGPA of 3.58.</p>
+    <p>My focus is offensive and defensive security: penetration testing, vulnerability assessment, network traffic analysis and security monitoring. Alongside that I've done hands-on IT support and network troubleshooting, and I build full-stack and AI-powered web apps.</p>
+    <p>I'm looking for an internship in Cybersecurity, Network Security, Data Science or Systems Engineering where I can apply what I know to real-world projects.</p>
+  </div>
+  <div class="facts">
+    <div><span>Based in</span><b>Rasa, Selangor, Malaysia</b></div>
+    <div><span>Studying</span><b>BCS (Hons.) Netcentric Computing, UiTM</b></div>
+    <div><span>Graduating</span><b>July 2027 (expected)</b></div>
+    <div><span>Looking for</span><b>Internship</b></div>
+    <div><span>Languages</span><b>Malay (native) · English (professional) · Arabic (intermediate)</b></div>
+  </div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:#04121a}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sk{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s,transform .2s}
+.sk:hover{border-color:var(--cy);transform:translateY(-2px)}
+.sk i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--cy2);color:var(--cy);font:600 13px "JetBrains Mono",monospace;font-style:normal}
+.sk b{font-weight:600;font-size:15px}.sk span{font-size:12px;color:var(--mut)}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills &amp; technologies</h2>
+  <p class="sub">The tools, languages and areas I work with, from offensive security to networking and development.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter skills"></div>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+.projects{background:var(--bg2);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;padding:0;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--cy);transform:translateY(-3px)}
+.thumb{height:150px;position:relative;background:var(--bg)}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover;object-position:left center}
+.pb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{color:var(--cy)}
+.pb h3{font-size:20px}.pb p{margin:0;color:var(--mut);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--cy2);color:var(--cy)}
+dialog{width:min(720px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(3,6,14,.75);backdrop-filter:blur(4px)}
+.dl{padding:clamp(20px,4vw,36px)}
+.back{background:none;border:0;color:var(--mut);font:500 14px Inter;cursor:pointer;padding:8px 0;min-height:44px}
+.back:hover{color:var(--cy)}
+.dl h3{font-size:clamp(26px,4vw,34px);margin:6px 0 14px}
+.dl ul{color:var(--mut);padding-left:20px}.dl li{margin-bottom:8px}
+.dl .thumb{height:200px;border-radius:14px;overflow:hidden;margin:16px 0;border:1px solid var(--line)}
+</style>
+<section class="band projects" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Selected security, AI and web projects. Click a card for details.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+<dialog id="dlg"><div class="dl" id="dlbody"></div></dialog>
+
+<style>
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.tl h3{font-size:22px;margin-bottom:18px;color:var(--mut);font-weight:600}
+.item{position:relative;padding:0 0 26px 26px;border-left:2px solid var(--line)}
+.item:last-child{padding-bottom:0}
+.item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.item .when{color:var(--cy)}
+.item b{display:block;font-family:Outfit;font-size:19px;margin:2px 0}
+.item .at{color:var(--mut);font-size:14px}
+.item ul{color:var(--mut);font-size:14px;padding-left:18px;margin:10px 0 0}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="journey"><div class="wrap">
+  <h2>Experience &amp; education</h2>
+  <p class="sub">Where I've worked and studied.</p>
+  <div class="tl">
+    <div>
+      <h3>Experience</h3>
+      <div class="item"><span class="when mono">Sep 2024 – Feb 2025</span><b>IT Intern, Management Information Systems</b><span class="at">Panorama Langkawi Sdn. Bhd. · Langkawi, Kedah</span>
+        <ul><li>Provided IT support, computer maintenance, network connectivity checks and troubleshooting.</li><li>Built an interactive 3D Art Audio Guide website with gallery navigation and audio playback.</li><li>Worked with internal departments to gather requirements, test features and refine the app.</li></ul></div>
+      <div class="item"><span class="when mono">During degree</span><b>Exco Protocol</b><span class="at">Sekretariat Rukun Negara · UiTM Cawangan Perlis</span></div>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <div class="item"><span class="when mono">Expected Jul 2027</span><b>BCS (Hons.) Netcentric Computing</b><span class="at">Universiti Teknologi MARA · CGPA 3.58 · Dean's List</span></div>
+      <div class="item"><span class="when mono">Completed Feb 2025</span><b>Diploma in Computer Science</b><span class="at">Universiti Teknologi MARA Kedah · CGPA 3.08</span></div>
+      <div class="item"><span class="when mono">Aug 2026</span><b>DCSE Summer Course: AI &amp; Robotics</b><span class="at">Universitas Gadjah Mada, Indonesia · 120 hours / 3 credits</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.certs{background:var(--bg2);border-block:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ce{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ce.hl{border-color:var(--cy);background:linear-gradient(160deg,rgba(34,211,238,.12),var(--card) 60%)}
+.ce b{display:block;font-family:Outfit;font-size:17px;margin-bottom:4px}
+.ce span{color:var(--mut);font-size:14px;display:block}
+.ce .mono{color:var(--cy);margin-top:8px}
+.ce{display:flex;flex-direction:column}
+.cimg{display:block;padding:0;border:0;margin:-18px -18px 16px;cursor:zoom-in;background:#fff;aspect-ratio:1.41;overflow:hidden;border-bottom:1px solid var(--line)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.cimg:hover img{transform:scale(1.04)}
+.ce{overflow:hidden}
+.vc{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--cy);font:600 14px Inter;padding:12px 0 0;min-height:44px;cursor:pointer}
+.vc:hover{text-decoration:underline}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:16px 0 8px;border-radius:12px;border:1px solid var(--line);scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;background:#fff}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.gal figcaption{background:var(--bg2);color:var(--mut);font-size:13px;padding:8px 12px}
+.gnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+.gnav .btn{min-height:40px;padding:0 14px}
+dialog:has(.gal){width:min(900px,96vw)}
+dialog img.full{width:100%;max-height:68vh;object-fit:contain;border-radius:10px;display:block;margin:6px 0 12px;background:#fff}
+dialog:has(img.full){width:min(1000px,96vw)}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:40px}
+.ach div{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px}
+.ach i{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--cy2);color:var(--cy);font:700 16px Outfit;font-style:normal}
+.ach span{color:var(--mut);font-size:14px;display:block}
+</style>
+<section class="band certs" id="certs"><div class="wrap">
+  <h2>Certifications &amp; achievements</h2>
+  <p class="sub">Formal training in penetration testing, networking and security, plus competitions.</p>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="ach">
+    <div><i>5th</i><p style="margin:0"><b>Operation Cyberheroes: Internal CTF 2026</b><span>5th place · 12 Jul 2026</span></p></div>
+    <div><i>AML</i><p style="margin:0"><b>BNM Anti-Money Laundering Hackathon</b><span>Competitor · 2023</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{text-align:center}
+.contact h2{font-size:clamp(32px,5vw,50px)}
+.contact .sub{margin:14px auto 30px}
+.cl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.cl a{flex-direction:column;align-items:flex-start;gap:0;padding:12px 18px;min-height:64px;justify-content:center}
+.cl small{color:var(--mut);font-weight:400;font-size:12px}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mut);font-size:13px;text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's work <span style="color:var(--cy)">together</span></h2>
+  <p class="sub">Looking for an intern in cybersecurity, networking or data? I'd be glad to hear from you.</p>
+  <div class="cl">
+    <a class="btn" href="mailto:danishahza404@gmail.com">Email<small>danishahza404@gmail.com</small></a>
+    <a class="btn" href="https://www.linkedin.com/in/muhammad-danish-ahza-aziman-845653310/" target="_blank" rel="noopener">LinkedIn<small>muhammad-danish-ahza-aziman</small></a>
+    <a class="btn" href="https://github.com/Danishahza123" target="_blank" rel="noopener">GitHub<small>Danishahza123</small></a>
+    <a class="btn pri" href="cv.pdf" target="_blank" rel="noopener">Download CV<small style="color:#04323d">PDF resume</small></a>
+  </div>
+</div></section>
+<footer>© 2026 Muhammad Danish Ahza bin Aziman · Built with HTML, CSS &amp; JavaScript</footer>
+
+<script>
+{
+const GH='https://github.com/Danishahza123';
+const skills=[
+ ['Penetration testing','Security'],['Vulnerability assessment','Security'],['Network traffic analysis','Security'],['Security monitoring','Security'],['CTF','Security'],
+ ['Kali Linux','Tools'],['Nmap','Tools'],['Wireshark','Tools'],['Metasploit','Tools'],['SQLmap','Tools'],['John the Ripper','Tools'],['Elasticsearch','Tools'],['Kibana','Tools'],
+ ['TCP/IP','Networking'],['IPv4 / IPv6','Networking'],['VLANs','Networking'],['Routing & switching','Networking'],['Cisco Packet Tracer','Networking'],
+ ['Python','Development'],['Java','Development'],['JavaScript','Development'],['HTML / CSS','Development'],['Dart','Development'],['Flutter','Development'],['REST APIs','Development'],['Git / GitHub','Development'],
+ ['Windows','Systems'],['Linux','Systems'],['VirtualBox','Systems']];
+const cats=['All','Security','Tools','Networking','Development','Systems'];
+let cur='All';
+const ini=s=>s.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const chips=document.getElementById('chips'),sg=document.getElementById('sgrid');
+function renderSkills(){
+ chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ sg.innerHTML=skills.filter(s=>cur==='All'||s[1]===cur).map(s=>`<div class="sk"><i>${ini(s[0])}</i><b>${s[0].replace('&','&amp;')}</b><span>${s[1]}</span></div>`).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;renderSkills()});
+renderSkills();
+
+const art={
+ elk:`<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#0a1222"/><g fill="#22d3ee">${[30,55,40,80,62,95,70,110,85,120,100,90].map((h,i)=>`<rect x="${16+i*14}" y="${130-h}" width="9" height="${h}" rx="2" opacity="${.4+i*.05}"/>`).join('')}</g><circle cx="240" cy="70" r="42" fill="none" stroke="#1c2b48" stroke-width="12"/><circle cx="240" cy="70" r="42" fill="none" stroke="#3b82f6" stroke-width="12" stroke-dasharray="160 264" transform="rotate(-90 240 70)"/><circle cx="240" cy="70" r="42" fill="none" stroke="#22d3ee" stroke-width="12" stroke-dasharray="60 264" stroke-dashoffset="-160" transform="rotate(-90 240 70)"/></svg>`,
+ road:`<img src="road.jpg" alt="Road Report web app home screen" loading="lazy">`,
+ teman:`<img src="teman-1.jpg" alt="Teman Siaga AI title slide" loading="lazy">`,
+ art:`<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#0a1222"/>${[0,1,2].map(i=>`<rect x="${30+i*82}" y="26" width="70" height="62" rx="6" fill="#162340" stroke="#1c2b48"/><path d="M${40+i*82} 78 l18-24 l14 16 l10-10 l18 18z" fill="${i==1?'#22d3ee':'#3b82f6'}" opacity=".8"/>`).join('')}<rect x="40" y="110" width="220" height="6" rx="3" fill="#1c2b48"/><rect x="40" y="110" width="120" height="6" rx="3" fill="#22d3ee"/><circle cx="160" cy="113" r="7" fill="#e6edf7"/></svg>`};
+const projects=[
+ {id:'elk',kind:'Security monitoring',title:'ELK Stack Security Dashboard',ctx:'Academic project',short:'A dashboard that turns raw network logs into visual security events and threat signals.',tags:['Elasticsearch','Kibana','Log analysis'],pts:['Built a security monitoring dashboard with Elasticsearch and Kibana to analyse network logs, visualise security events and monitor potential threats.','Added IP geolocation mapping and interactive visualisations to support traffic analysis and security investigations.']},
+ {id:'road',kind:'AI web application',title:'Road Reporting & Monitoring System',ctx:'AI-powered web app · Installable app',link:'https://github.com/Danishahza123/Road-Reporting-and-Monitoring-System',short:'Report road hazards with photo evidence and GPS location; AI detects defects and tracks status live.',tags:['Laravel','FastAPI','YOLOv8','Ollama'],pts:['Developed Road Report, a Laravel and FastAPI road-reporting system where users submit hazards with photo evidence and GPS-tagged locations.','Built user and admin dashboards with live status updates on reported issues.','Integrated YOLOv8 to detect road defects from uploaded photos.','Used Ollama for AI-assisted report writing and added geolocated map monitoring.']},
+ {id:'teman',kind:'AI concept · International team',title:'Teman Siaga AI',ctx:'Group 6 · DCSE 3rd Summer Course, Empowering Society Through AI & Robotics 2026 · Universitas Gadjah Mada · Presented 2 Aug 2026',short:'An AI companion that personalises disaster learning and filters emergency information into clear actions.',tags:['LLM','Recommendation engine','Context-aware AI','Team project'],pts:['Co-designed the concept as one of six members in an international student team.','Learning Mode: detects learning gaps, builds a Disaster Readiness Profile and recommends personalised lessons through storytelling, quizzes, simulations and games.','Emergency Mode: filters, prioritises and explains official alerts (BMKG, Geological Agency) and recommends actions based on location, age and user role.','Architecture combines an LLM for explanations, a recommendation engine for learning paths and context-aware decision support, delivered as a web and mobile app.','Planned a phased roadmap including teacher and school dashboards, multi-hazard support and misinformation detection.'],gallery:[[1,'Title'],[2,'Background & problem'],[3,'Learning Mode'],[4,'Emergency Mode'],[6,'AI architecture'],[7,'Human-centred impact'],[11,'Roadmap']].map(([n,c])=>['teman-'+n+'.jpg',c])},
+ {id:'art',kind:'Web application',title:'3D Art Audio Guide',ctx:'Internship project · Panorama Langkawi',short:'An interactive gallery guide with built-in audio narration.',tags:['HTML','CSS','JavaScript'],pts:['Built interactive gallery pages with smooth navigation between artworks.','Created custom audio playback controls for the guided tour.','Gathered requirements and tested with internal departments.']}];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('pgrid').innerHTML=projects.map(p=>`<button class="pc" data-id="${p.id}"><div class="thumb">${art[p.id]}</div><div class="pb"><span class="kind mono">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.short)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></button>`).join('');
+const dlg=document.getElementById('dlg'),body=document.getElementById('dlbody');
+document.getElementById('pgrid').addEventListener('click',e=>{
+ const b=e.target.closest('.pc');if(!b)return;const p=projects.find(x=>x.id===b.dataset.id);
+ body.innerHTML=`<button class="back" id="bk">← Back to projects</button><div class="kind mono">${esc(p.kind)}</div><h3>${esc(p.title)}</h3><span style="color:var(--mut);font-size:14px">${esc(p.ctx)}</span>${p.gallery?`<div class="gal" id="gal">${p.gallery.map(g=>`<figure><img src="${g[0]}" alt="${esc(g[1])} slide" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div><div class="gnav"><button class="btn" id="gp" aria-label="Previous slide">←</button><span class="mono" id="gc">1 / ${p.gallery.length}</span><button class="btn" id="gn" aria-label="Next slide">→</button></div>`:`<div class="thumb">${art[p.id]}</div>`}<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags" style="margin-bottom:20px">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><a class="btn pri" href="${p.link||GH}" target="_blank" rel="noopener">${p.link?'View code on GitHub':'View my GitHub'}</a>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+ document.getElementById('bk').onclick=()=>dlg.close();
+ const gal=document.getElementById('gal');if(gal){const n=p.gallery.length,gc=document.getElementById('gc');const cur=()=>Math.round(gal.scrollLeft/gal.clientWidth);
+  const go=d=>{const k=Math.max(0,Math.min(n-1,cur()+d));gal.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+  document.getElementById('gp').onclick=()=>go(-1);document.getElementById('gn').onclick=()=>go(1);
+  gal.addEventListener('scroll',()=>{gc.textContent=(cur()+1)+' / '+n});
+  dlg.onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};}else dlg.onkeydown=null;
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const certs=[
+ ['Certified Penetration Tester (CPT)','Global ACE Certification · CyberSecurity Malaysia','15 Jul 2026 – 14 Jul 2029 · No. GAS-CPT-494','cert-cpt.jpg',1],
+ ['Advanced Penetration Testing & Ethical Hacking','KISMEC in collaboration with CyberSecurity Malaysia','Nov 2025 – Jan 2026','cert-apt.jpg'],
+ ['Digital Security Essential','CyberSecurity Malaysia · 6 CPD points (Global ACE)','27 Dec 2025','cert-dse.jpg'],
+ ['CCNA: Introduction to Networks','Cisco Networking Academy · UiTM Perlis','14 Oct 2025','cert-ccna.jpg'],
+ ['Introduction to IoT and Digital Transformation','Cisco Networking Academy · UiTM Perlis','15 Feb 2026','cert-iot.jpg'],
+ ['Empowering Society Through AI & Robotics','Universitas Gadjah Mada · DCSE Summer Course','Aug 2026 · 120 hours']];
+document.getElementById('cgrid').innerHTML=certs.map((c,i)=>`<div class="ce${c[4]?' hl':''}">${c[3]?`<button class="cimg" data-i="${i}" aria-label="View ${esc(c[0])} certificate"><img src="${c[3]}" alt="" loading="lazy"></button>`:''}<b>${esc(c[0])}</b><span>${esc(c[1])}</span><div class="mono">${esc(c[2])}</div>${c[3]?`<button class="vc" data-i="${i}">View certificate →</button>`:''}</div>`).join('');
+document.getElementById('cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=certs[+b.dataset.i];
+ body.innerHTML=`<button class="back" id="bk">← Back</button><div class="kind mono">${esc(c[1])}</div><h3>${esc(c[0])}</h3><img class="full" src="${c[3]}" alt="${esc(c[0])} certificate"><p class="mono" style="color:var(--mut)">${esc(c[2])}</p>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.getElementById('bk').onclick=()=>dlg.close();});
+
+const lan=document.getElementById('lan'),card=document.getElementById('card'),sc=document.getElementById('strap'),g=sc.getContext('2d');
+document.getElementById('bars').innerHTML=[3,1,2,1,3,1,1,2,3,1,2,1,1,3,2].map(w=>`<i style="width:${w}px"></i>`).join('');
+const CW=250,CH=360,N=12,CLIP=20;
+let W=0,H=0,seg=16,rope=[],T,M,anchor,drag=null,run=true,lastT=0,tilt=0;
+const P=(x,y,m=1)=>({x,y,px:x,py:y,m});
+function build(){
+ const r=lan.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;
+ sc.width=W*d;sc.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const len=Math.max(70,Math.min(260,H-CH-110));seg=len/N;
+ anchor={x:W/2,y:-6};
+ const kick=rope.length?0:90;
+ rope=Array.from({length:N+1},(_,i)=>P(anchor.x+kick*i/N,anchor.y+i*seg));
+ const e=rope[N];T=P(e.x+kick*.2,e.y+CLIP);M=P(T.x+kick*.3,T.y+CH/2,5);
+}
+function link(a,b,len,wa,wb){
+ const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,k=(d-len)/d,s=wa+wb;if(!s)return;
+ a.x+=dx*k*wa/s;a.y+=dy*k*wa/s;b.x-=dx*k*wb/s;b.y-=dy*k*wb/s;
+}
+function step(dt){
+ const pts=[...rope.slice(1),T,M];
+ for(const p of pts){const vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+1400*dt*dt}
+ for(let it=0;it<14;it++){
+  rope[0].x=anchor.x;rope[0].y=anchor.y;
+  for(let i=0;i<N;i++)link(rope[i],rope[i+1],seg,i?1:0,1);
+  link(rope[N],T,CLIP,1,1);
+  link(T,M,CH/2,1,drag?0:5);
+  if(drag){const tx=drag.x-drag.ox,ty=drag.y-drag.oy,dx=tx-M.x,dy=ty-M.y;M.x+=dx;M.y+=dy;}
+ }
+ // keep the card inside the box a little
+ for(const p of [T,M]){p.x=Math.max(-40,Math.min(W+40,p.x));p.y=Math.min(H+CH,p.y)}
+}
+function draw(){
+ g.clearRect(0,0,W,H);
+ const pts=[...rope,T];
+ g.lineCap='round';g.lineJoin='round';
+ const path=()=>{g.beginPath();g.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;g.quadraticCurveTo(pts[i].x,pts[i].y,mx,my)}g.lineTo(T.x,T.y);};
+ path();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=24;g.stroke();
+ path();g.strokeStyle='#0e4a63';g.lineWidth=20;g.stroke();
+ path();g.strokeStyle='#22d3ee';g.lineWidth=14;g.globalAlpha=.22;g.stroke();g.globalAlpha=1;
+ // text along strap
+ g.font='700 9px Outfit, sans-serif';g.fillStyle='rgba(230,237,247,.8)';g.textAlign='center';g.textBaseline='middle';
+ let acc=40;const word='DANISH AHZA  ·  CYBERSECURITY';
+ for(let i=0;i<N;i++){const a=rope[i],b=rope[i+1],l=Math.hypot(b.x-a.x,b.y-a.y);acc+=l;if(acc>230&&i<N-2){acc=0;g.save();g.translate((a.x+b.x)/2,(a.y+b.y)/2);g.rotate(Math.atan2(b.y-a.y,b.x-a.x));g.fillText(word,0,0);g.restore()}}
+ // metal clip
+ const ang=Math.atan2(M.x-T.x,M.y-T.y);
+ g.save();g.translate(T.x,T.y);g.rotate(-ang);
+ g.fillStyle='#b8c4d6';g.strokeStyle='#6b7a92';g.lineWidth=1.5;
+ g.beginPath();g.roundRect(-9,-26,18,22,4);g.fill();g.stroke();
+ g.beginPath();g.arc(0,-4,7,0,Math.PI*2);g.lineWidth=3;g.strokeStyle='#cfd8e6';g.stroke();
+ g.restore();
+}
+function place(){
+ const rot=-Math.atan2(M.x-T.x,M.y-T.y)*180/Math.PI;
+ const vx=M.x-M.px;tilt+=(Math.max(-35,Math.min(35,vx*2.2))-tilt)*.15;
+ card.style.transform=`translate(${T.x-CW/2}px,${T.y}px) rotate(${rot}deg) perspective(900px) rotateY(${tilt}deg)`;
+}
+function loop(t){
+ if(!run)return;const dt=1/60;
+ const n=lastT?Math.min(4,Math.max(1,Math.round((t-lastT)/16.7))):1;lastT=t;
+ for(let i=0;i<n;i++)step(dt);draw();place();requestAnimationFrame(loop);
+}
+const local=e=>{const r=lan.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+let down=null;
+card.addEventListener('pointerdown',e=>{card.setPointerCapture(e.pointerId);const p=local(e);drag={x:p.x,y:p.y,ox:p.x-M.x,oy:p.y-M.y};down={x:e.clientX,y:e.clientY,t:performance.now()};card.classList.add('drag')});
+card.addEventListener('pointermove',e=>{if(!drag)return;const p=local(e);drag.x=p.x;drag.y=p.y});
+const up=e=>{if(!drag)return;drag=null;card.classList.remove('drag');
+ if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6&&performance.now()-down.t<350)card.classList.toggle('flip');down=null};
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+card.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flip')}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();M.px+=e.key==='ArrowLeft'?14:-14}
+});
+build();
+const lro=new ResizeObserver(()=>{const r=lan.getBoundingClientRect();if(Math.abs(r.width-W)>2||Math.abs(r.height-H)>2)build()});lro.observe(lan);
+const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;lastT=0;requestAnimationFrame(loop)}else if(!v)run=false});io.observe(lan);
+requestAnimationFrame(loop);
+const secs=[...document.querySelectorAll('header[id],section[id]')],navA=[...document.querySelectorAll('#navl a')];
+const sio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>sio.observe(s));
+
+}
+</script>
+</body>
+</html>
