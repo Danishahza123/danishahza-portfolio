@@ -256,6 +256,7 @@ dialog::backdrop{background:rgba(3,6,14,.75);backdrop-filter:blur(4px)}
 .ce{overflow:hidden}
 .vc{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--cy);font:600 14px Inter;padding:12px 0 0;min-height:44px;cursor:pointer}
 .vc:hover{text-decoration:underline}
+.cact{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap}.cact{align-items:center}.cact .vc{margin-top:0;padding:12px 0 0;display:inline-flex;align-items:center;text-decoration:none}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:16px 0 8px;border-radius:12px;border:1px solid var(--line);scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;background:#fff}
@@ -273,7 +274,7 @@ dialog:has(img.full){width:min(1000px,96vw)}
 </style>
 <section class="band certs" id="certs"><div class="wrap">
   <h2>Certifications &amp; achievements</h2>
-  <p class="sub">Formal training in penetration testing, networking and security, plus competitions.</p>
+  <p class="sub">Formal training in penetration testing, networking, security and AWS cloud architecture, plus competitions.</p>
   <div class="cgrid" id="cgrid"></div>
   <div class="ach">
     <div><i>5th</i><p style="margin:0"><b>Operation Cyberheroes: Internal CTF 2026</b><span>5th place · 12 Jul 2026</span></p></div>
@@ -310,8 +311,9 @@ const skills=[
  ['Kali Linux','Tools'],['Nmap','Tools'],['Wireshark','Tools'],['Metasploit','Tools'],['SQLmap','Tools'],['John the Ripper','Tools'],['Elasticsearch','Tools'],['Kibana','Tools'],
  ['TCP/IP','Networking'],['IPv4 / IPv6','Networking'],['VLANs','Networking'],['Routing & switching','Networking'],['Cisco Packet Tracer','Networking'],
  ['Python','Development'],['Java','Development'],['JavaScript','Development'],['HTML / CSS','Development'],['Dart','Development'],['Flutter','Development'],['REST APIs','Development'],['Git / GitHub','Development'],
- ['Windows','Systems'],['Linux','Systems'],['VirtualBox','Systems']];
-const cats=['All','Security','Tools','Networking','Development','Systems'];
+ ['Windows','Systems'],['Linux','Systems'],['VirtualBox','Systems'],
+ ['AWS (Amazon Web Services)','Cloud'],['Cloud architecture','Cloud'],['Data lakes','Cloud']];
+const cats=['All','Security','Tools','Networking','Cloud','Development','Systems'];
 let cur='All';
 const ini=s=>s.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const chips=document.getElementById('chips'),sg=document.getElementById('sgrid');
@@ -350,14 +352,19 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const certs=[
  ['Certified Penetration Tester (CPT)','Global ACE Certification · CyberSecurity Malaysia','15 Jul 2026 – 14 Jul 2029 · No. GAS-CPT-494','cert-cpt.jpg',1],
+ ['AWS Cloud Solutions Architect Professional Certificate','Amazon Web Services · Coursera · 4-course program','28 Dec 2026','cert-awspro.jpg',1,'https://coursera.org/verify/professional-cert/EK4KOWB184GS'],
+ ['Exam Prep: AWS Certified Solutions Architect – Associate','Amazon Web Services · Coursera','28 Dec 2026','cert-awsprep.jpg',0,'https://coursera.org/verify/NSMXFXM1SSKZ'],
+ ['Architecting Solutions on AWS','Amazon Web Services · Coursera','28 Dec 2026','cert-awsarch.jpg',0,'https://coursera.org/verify/6MP3K7XK5C4Z'],
+ ['Building Data Lakes on AWS','Amazon Web Services · Coursera','28 Dec 2026','cert-awslake.jpg',0,'https://coursera.org/verify/1M3MZTWLDK00'],
+ ['AWS Cloud Technical Essentials','Amazon Web Services · Coursera','28 Dec 2026','cert-awsess.jpg',0,'https://coursera.org/verify/D8T98GL4GFLU'],
  ['Advanced Penetration Testing & Ethical Hacking','KISMEC in collaboration with CyberSecurity Malaysia','Nov 2025 – Jan 2026','cert-apt.jpg'],
  ['Digital Security Essential','CyberSecurity Malaysia · 6 CPD points (Global ACE)','27 Dec 2025','cert-dse.jpg'],
  ['CCNA: Introduction to Networks','Cisco Networking Academy · UiTM Perlis','14 Oct 2025','cert-ccna.jpg'],
  ['Introduction to IoT and Digital Transformation','Cisco Networking Academy · UiTM Perlis','15 Feb 2026','cert-iot.jpg'],
  ['Empowering Society Through AI & Robotics','Universitas Gadjah Mada · DCSE Summer Course','Aug 2026 · 120 hours']];
-document.getElementById('cgrid').innerHTML=certs.map((c,i)=>`<div class="ce${c[4]?' hl':''}">${c[3]?`<button class="cimg" data-i="${i}" aria-label="View ${esc(c[0])} certificate"><img src="${c[3]}" alt="" loading="lazy"></button>`:''}<b>${esc(c[0])}</b><span>${esc(c[1])}</span><div class="mono">${esc(c[2])}</div>${c[3]?`<button class="vc" data-i="${i}">View certificate →</button>`:''}</div>`).join('');
+document.getElementById('cgrid').innerHTML=certs.map((c,i)=>`<div class="ce${c[4]?' hl':''}">${c[3]?`<button class="cimg" data-i="${i}" aria-label="View ${esc(c[0])} certificate"><img src="${c[3]}" alt="" loading="lazy"></button>`:''}<b>${esc(c[0])}</b><span>${esc(c[1])}</span><div class="mono">${esc(c[2])}</div><div class="cact">${c[3]?`<button class="vc" data-i="${i}">View certificate →</button>`:''}${c[5]?`<a class="vc" href="${c[5]}" target="_blank" rel="noopener">Verify ↗</a>`:''}</div></div>`).join('');
 document.getElementById('cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=certs[+b.dataset.i];
- body.innerHTML=`<button class="back" id="bk">← Back</button><div class="kind mono">${esc(c[1])}</div><h3>${esc(c[0])}</h3><img class="full" src="${c[3]}" alt="${esc(c[0])} certificate"><p class="mono" style="color:var(--mut)">${esc(c[2])}</p>`;
+ body.innerHTML=`<button class="back" id="bk">← Back</button><div class="kind mono">${esc(c[1])}</div><h3>${esc(c[0])}</h3><img class="full" src="${c[3]}" alt="${esc(c[0])} certificate"><p class="mono" style="color:var(--mut)">${esc(c[2])}</p>${c[5]?`<a class="btn pri" href="${c[5]}" target="_blank" rel="noopener">Verify on Coursera ↗</a>`:''}`;
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.getElementById('bk').onclick=()=>dlg.close();});
 
 const lan=document.getElementById('lan'),card=document.getElementById('card'),sc=document.getElementById('strap'),g=sc.getContext('2d');
